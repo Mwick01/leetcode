@@ -1,0 +1,105 @@
+class Solution {
+
+    public int nthUglyNumber(int n, int a, int b, int c) {
+
+        long ab = lcm(a, b);
+        long ac = lcm(a, c);
+        long bc = lcm(b, c);
+        long abc = lcm(ab, c);
+
+        long left = 1;
+        long right = 2_000_000_000L;
+
+        while (left < right) {
+
+            long mid = left + (right - left) / 2;
+
+            long count = mid / a
+                       + mid / b
+                       + mid / c
+                       - mid / ab
+                       - mid / ac
+                       - mid / bc
+                       + mid / abc;
+
+            if (count >= n) {
+                right = mid;
+            } else {
+                left = mid + 1;
+            }
+        }
+
+        return (int) left;
+    }
+
+    private long gcd(long a, long b) {
+
+        while (b != 0) {
+            long temp = b;
+            b = a % b;
+            a = temp;
+        }
+
+        return a;
+    }
+
+    private long lcm(long a, long b) {
+        return (a / gcd(a, b)) * b;
+    }
+
+
+
+my soliution used three pointers. thats very bad and time consuming.
+
+class Solution {
+    public int nthUglyNumber(int n, int a, int b, int c) {
+        int A=a,B=b,C=c;
+       
+        int incr_A=1;
+        int incr_B=1;
+        int incr_C=1;
+        int ugly_num =0;
+
+        for(int i =0; i<n;i++){
+            int temp_A=A*incr_A;
+            int temp_B=B*incr_B;
+            int temp_C=C*incr_C;
+
+            if (temp_A<temp_B && temp_A< temp_C){
+                ugly_num=temp_A;
+                incr_A++;
+                continue;
+            }
+            if(temp_B<temp_A && temp_B<temp_C){
+                ugly_num=temp_B;
+                incr_B++;
+                continue;
+            }
+            if(temp_C<temp_B && temp_C<temp_A){
+                ugly_num=temp_C;
+                incr_C++;
+                continue;
+            }
+            if(temp_A==temp_B){
+                ugly_num=temp_A;
+                incr_A++;
+                incr_B++;
+                continue;
+            }
+            if(temp_B==temp_C){
+                ugly_num=temp_B;
+                incr_B++;
+                incr_C++;
+                continue;
+            }
+            if(temp_A==temp_C){
+                ugly_num=temp_C;
+                incr_A++;
+                incr_C++;
+                continue;
+            }
+        }
+        return ugly_num;
+    }
+}
+}
