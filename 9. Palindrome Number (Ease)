@@ -1,0 +1,41 @@
+My solution
+class Solution {
+    public boolean isPalindrome(int x) {
+    String str = String.valueOf(x);
+    int left =0;
+    int right = str.length() -1;
+    boolean out = false;
+    while (left<=right){
+         if(str.charAt(left) == (str.charAt(right))){
+            left++;
+            right--;
+            out=true;
+            continue;
+         }
+         else {
+            out= false;
+            break;
+         }
+    }
+    return out;
+        
+    }
+}
+
+optimized one with reversing number 
+class Solution {
+    public boolean isPalindrome(int x) {
+        if (x < 0 || (x % 10 == 0 && x != 0)) {
+            return false;
+        }
+
+        int reversed = 0;
+
+        while (x > reversed) {
+            reversed = reversed * 10 + x % 10;
+            x = x / 10;
+        }
+
+        return x == reversed || x == reversed / 10;
+    }
+}
